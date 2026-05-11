@@ -1,0 +1,8 @@
+
+{
+    "server_name": "SARILOLA",
+    "database": "Cenit",
+    "username": "PythonConnectCenit",
+    "password": "Cenit2026!",
+    "driver": "SQL Server"
+}
