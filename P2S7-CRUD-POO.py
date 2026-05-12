@@ -3,6 +3,7 @@ import pyodbc
 
 ## Clase para gestionar las canciones en la DB de Cenit
 class GestorCanciones:
+
     def __init__(self):
         try:
             # credenciales para la conexion a la base de datos
@@ -162,3 +163,39 @@ class GestorCanciones:
             cursor.close()
         except Exception as e:
             print(f"Error al consultar: {e}")
+
+    def ejecutar_menu(self):
+        while True:
+            print("\n========================================")
+            print("       GESTIÓN DE CANCIONES - CENIT     ")
+            print("========================================")
+            print("  1. Registrar nueva canción")
+            print("  2. Eliminar canción")
+            print("  3. Actualizar canción")
+            print("  4. Consultar canción por ID")
+            print("  5. Consultar todas las canciones")
+            print("  6. Salir")
+            print("========================================")
+
+            opcion = input("Seleccione una opción: ").strip()
+
+            if opcion == "1":
+                self.add_cancion()
+            elif opcion == "2":
+                self.delete_cancion()
+            elif opcion == "3":
+                self.update_cancion()
+            elif opcion == "4":
+                self.consultar_canciones_por_id()
+            elif opcion == "5":
+                self.consultar_todas_canciones()
+            elif opcion == "6":
+                print("\nCerrando conexión. ¡Hasta luego!")
+                self.conn.close()
+                break
+            else:
+                print("\nOpción no válida. Intente de nuevo.")
+
+if __name__ == "__main__":
+    gestor = GestorCanciones()
+    gestor.ejecutar_menu()
